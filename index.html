@@ -232,21 +232,33 @@
     }
     
     function kirimWA(e, mode) {
-      e.preventDefault();
-      let teks = "";
-      if (mode === "daftar") {
-        const nama = document.getElementById("nama-anggota").value.trim();
-        const kel = document.getElementById("kelurahan-anggota").value.trim();
-        const wa = document.getElementById("wa-anggota").value.trim();
-        teks = `*PENDAFTARAN ANGGOTA PAC GRIB JAYA CIBINONG*\nNama: ${nama}\nDomisili: ${kel}\nNo. WA: ${wa}`;
-      } else {
-        const nama = document.getElementById("nama-pelapor").value.trim();
-        const kat = document.getElementById("kategori-aduan").value;
-        const uraian = document.getElementById("uraian-aduan").value.trim();
-        teks = `*PENGADUAN MASYARAKAT - PAC GRIB JAYA CIBINONG*\nPelapor: ${nama}\nKategori: ${kat}\nUraian: ${uraian}`;
-      }
-      window.open(`https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(teks)}`, "_blank");
-    }
+  e.preventDefault();
+  let teks = "";
+  if (mode === "daftar") {
+    const nama = document.getElementById("nama-anggota").value.trim();
+    const kel = document.getElementById("kelurahan-anggota").value.trim();
+    const wa = document.getElementById("wa-anggota").value.trim();
+    const linkDaftar = "https://bit.ly/reg-pac-cibinong-gribjaya";
+    teks =
+      `*PENDAFTARAN ANGGOTA PAC GRIB JAYA CIBINONG*\n` +
+      `Nama: ${nama}\n` +
+      `Kelurahan/Domisili: ${kel}\n` +
+      `No. WA: ${wa}\n` +
+      `Link Pendaftaran Anggota: ${linkDaftar}`;
+  } else {
+    const nama = document.getElementById("nama-pelapor").value.trim();
+    const kat = document.getElementById("kategori-aduan").value.trim();
+    const uraian = document.getElementById("uraian-aduan").value.trim();
+    teks =
+      `*PENGADUAN MASYARAKAT - PAC GRIB JAYA CIBINONG*\n` +
+      `Nama: ${nama}\n` +
+      `Kategori: ${kat}\n` +
+      `Uraian: ${uraian}`;
+  }
+
+  window.open(`https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(teks)}`, "_blank", "noopener");
+}
+
   </script>
 </body>
 </html>
