@@ -208,23 +208,19 @@
         </div>
       </div>
     </section>
-
     <section id="kontak">
       <h2>Sekretariat PAC Cibinong</h2>
       <div class="card">
         <p><strong>Wilayah:</strong> Kecamatan Cibinong, Kabupaten Bogor, Jawa Barat</p>
-        <p><strong>Catatan:</strong> Ganti nomor <code>6281200000000</code> di dalam skrip sebelum dipublikasikan ke WhatsApp admin resmi.</p>
+        <p><strong>WhatsApp Sekretariat:</strong> <a href="https://wa.me/6285959144080" target="_blank" rel="noopener">+62 859-5914-4080</a></p>
       </div>
     </section>
   </main>
-
   <footer>
     PAC GRIB JAYA Cibinong • Portal Informasi & Layanan Masyarakat
   </footer>
-
   <script>
-    const WA_ADMIN = "6281200000000"; // Ganti dengan nomor WA sekretariat (format 62...)
-
+    const WA_ADMIN = "6285959144080";
     function switchTab(mode) {
       const isDaftar = mode === "daftar";
       document.getElementById("box-daftar").classList.toggle("hidden", !isDaftar);
@@ -232,7 +228,7 @@
       document.getElementById("tab-daftar").classList.toggle("active", isDaftar);
       document.getElementById("tab-aduan").classList.toggle("active", !isDaftar);
     }
-
+    
     function kirimWA(e, mode) {
       e.preventDefault();
       let teks = "";
