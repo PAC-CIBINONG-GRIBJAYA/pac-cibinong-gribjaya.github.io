@@ -3,262 +3,496 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PAC GRIB JAYA Cibinong — Portal Resmi & Layanan Masyarakat</title>
+  <title>PAC GRIB JAYA Cibinong — Satu Komando</title>
   <style>
     :root {
-      --bg: #0b0b0d;
-      --surface: #151214;
-      --card: #1d1417;
-      --maroon: #7a1421;
-      --maroon-bright: #a31c2e;
-      --gold: #e5b84b;
-      --text: #f5f2eb;
-      --muted: #c2b9b0;
-      --border: rgba(229, 184, 75, 0.25);
+      --bg: #090809;
+      --surface: #1b0d10;
+      --surface-2: #261216;
+      --border: #5c1b20;
+      --text: #ffffff;
+      --muted: #e6d5d7;
+      --maroon: #6e1419;
+      --red: #b91c1c;
+      --gold: #facc15;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
-    a { color: var(--gold); text-decoration: none; }
+
+    /* TOP BAR: HANYA PUBLIKASI */
+    .grib-topbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 6px 14px;
+      background: #0b0708;
+      border-bottom: 1px solid #4a1519;
+    }
+    .grib-topbar a {
+      background: var(--red);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--gold);
+    }
+
+    /* HEADER */
     header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(11, 11, 13, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #0f0d0e;
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .nav-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0 6px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+    }
+    .nav-menu {
+      display: flex;
+      gap: 16px;
       flex-wrap: wrap;
+      padding: 6px 0 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.4px; }
-    .brand img { width: 38px; height: 38px; object-fit: contain; border-radius: 6px; }
-    nav { display: flex; gap: 14px; font-size: 0.9rem; flex-wrap: wrap; }
-    nav a { color: var(--text); }
-    nav a:hover { color: var(--gold); }
-    .container { max-width: 1040px; margin: 0 auto; padding: 28px 18px; }
-    .hero {
-      background: linear-gradient(145deg, rgba(122,20,33,0.85), rgba(11,11,13,0.96));
+    .nav-menu a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .nav-menu a:hover { color: var(--gold); }
+
+    /* HERO */
+    .hero { padding: 20px 0 8px; }
+    .banner-box {
+      border-radius: 14px;
+      overflow: hidden;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 36px 24px;
-      margin-bottom: 28px;
+      margin-bottom: 16px;
     }
-    .badge {
-      display: inline-block; padding: 4px 12px; border-radius: 999px;
-      background: rgba(229,184,75,0.14); color: var(--gold);
-      border: 1px solid var(--border); font-size: 0.8rem; font-weight: 600; margin-bottom: 12px;
+    .banner-box img {
+      width: 100%;
+      display: block;
+      max-height: 340px;
+      object-fit: cover;
     }
-    h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.2; margin-bottom: 12px; }
-    .hero p { color: var(--muted); max-width: 68ch; margin-bottom: 20px; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn {
-      padding: 11px 18px; border-radius: 10px; font-weight: 600; border: none; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem;
+    .hero-card {
+      background: linear-gradient(160deg, #4b1216 0%, #240b0e 65%, #16090b 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 20px;
     }
-    .btn-gold { background: var(--gold); color: #14110b; }
-    .btn-maroon { background: var(--maroon-bright); color: #fff; border: 1px solid var(--border); }
-    section { margin-bottom: 34px; }
-    h2 { font-size: 1.35rem; margin-bottom: 14px; color: var(--gold); border-left: 4px solid var(--maroon-bright); padding-left: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .pill {
+      display: inline-block;
+      background: rgba(110, 20, 25, 0.85);
+      border: 1px solid #8c2a30;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero-card h1 {
+      margin: 0 0 12px;
+      font-size: 1.75rem;
+      line-height: 1.2;
+    }
+    .hero-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* SECTIONS */
+    section.block { padding: 28px 0; }
+    .sec-title {
+      margin: 0 0 16px;
+      font-size: 1.4rem;
+      border-left: 4px solid var(--red);
+      padding-left: 12px;
+    }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 12px;
     }
-    .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
-    .card p, .card li { color: var(--muted); font-size: 0.92rem; }
-    .card ul { padding-left: 18px; margin-top: 6px; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-    .tab-btn {
-      padding: 9px 16px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); cursor: pointer; font-weight: 600;
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
     }
-    .tab-btn.active { background: var(--maroon-bright); color: #fff; }
-    form { display: grid; gap: 12px; }
-    label { font-size: 0.88rem; color: var(--gold); font-weight: 600; }
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 8px;
-      background: #0f0d0e; color: var(--text); border: 1px solid var(--border);
-      font-family: inherit;
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* BLOG & PORTAL MASYARAKAT */
+    .blog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .blog-head a {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .blog-meta {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .blog-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+    }
+
+    /* LAYANAN TERPADU */
+    .layanan-head {
+      border-left: 4px solid var(--red);
+      padding-left: 12px;
+      margin-bottom: 16px;
+    }
+    .layanan-head h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+    .grib-action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .grib-daftar-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .grib-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #ffffff;
+    }
+    .grib-btn.active {
+      background: var(--red);
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+    .grib-btn-gold {
+      background: #eab308;
+      color: #140b0c;
+      border-color: #fde047;
+    }
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .form-card h3 {
+      margin: 0 0 14px;
+      font-size: 1.12rem;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #120b0d;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 0;
+      background: #eab308;
+      color: #140b0c;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
     }
     .hidden { display: none; }
+
     footer {
-      border-top: 1px solid var(--border); padding: 24px 18px; text-align: center;
-      color: var(--muted); font-size: 0.88rem; background: var(--surface);
+      text-align: center;
+      padding: 24px 16px 36px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <img src="logo-pac-cibinong.png" alt="Logo PAC GRIB JAYA Cibinong" onerror="this.style.display='none'" />
-      <span>PAC GRIB JAYA CIBINONG</span>
-    </div>
-    <nav>
-      <a href="#profil">Profil</a>
-      <a href="#portal">Portal Berita</a>
-      <a href="#layanan">Daftar & Aduan</a>
-      <a href="#kontak">Kontak</a>
-    </nav>
-  </header>
-  <div style="max-width: 1100px; margin: 16px auto 0; padding: 0 16px;">
-    <img src="ikonpaccibinong.png" alt="GRIB JAYA PAC CIBINONG - Satu Komando Satu Kebersamaan Satu Tujuan" style="width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid rgba(229, 184, 75, 0.35); box-shadow: 0 10px 28px rgba(0,0,0,0.55);" />
+  <!-- TOP BAR: HANYA PUBLIKASI -->
+  <div class="grib-topbar">
+    <a href="https://pac-cibinong-gribjaya.github.io/portal-publikasi/">Publikasi</a>
   </div>
-  <main class="container">
-    <section class="hero">
-      <span class="badge">SATU KOMANDO GRIB JAYA • KECAMATAN CIBINONG</span>
-      <h1>Informasi Organisasi, Keanggotaan, Pengaduan & Suara Warga</h1>
-      <p>
-        Portal terpadu Pimpinan Anak Cabang GRIB JAYA Cibinong untuk memperkuat solidaritas kader,
-        membuka kanal aspirasi dan advokasi masyarakat, serta mempublikasikan kabar warga di Kabupaten Bogor.
-      </p>
-      <div class="actions">
-        <a class="btn btn-gold" href="#layanan" onclick="switchTab('daftar')">Pendaftaran Anggota</a>
-        <a class="btn btn-maroon" href="#layanan" onclick="switchTab('aduan')">Pengaduan Masyarakat</a>
-             <a class="btn" style="background: transparent; color: var(--gold); border: 1px solid var(--gold);" href="https://pac-cibinong-gribjaya.github.io/invitation/" target="_blank" rel="noopener">
-          Undangan Pelantikan (5 Jan 2027)
-             </a>
-      </div>
-    </section>
-    <section id="profil">
-      <h2>Profil & Marwah Organisasi</h2>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Kedudukan Wilayah</h3>
-          <p>Unit koordinasi tingkat Kecamatan Cibinong di bawah naungan DPC GRIB JAYA Kabupaten Bogor.</p>
-        </div>
-        <div class="card">
-          <h3>Visi & Gerak</h3>
-          <p>Mengawal kepentingan sosial kemasyarakatan, gotong royong, serta pendampingan warga yang terukur dan tertib.</p>
-        </div>
-        <div class="card">
-          <h3>Agenda Terdekat</h3>
-          <p>Pelantikan & penyerahan SK PAC Cibinong — Selasa, 5 Januari 2027, pukul 14.00 WIB.</p>
-        </div>
-      </div>
-    </section>
 
-    <section id="portal">
-      <h2>Blog & Portal Masyarakat</h2>
-      <div class="grid-3" id="blog-list">
-        <article class="card">
-          <h3>Kesiapan Konsolidasi & Pelantikan PAC Cibinong</h3>
-          <p>Ringkasan persiapan struktur ranting dan koordinasi lintas elemen masyarakat menjelang agenda 5 Januari 2027.</p>
-        </article>
-        <article class="card">
-          <h3>Edukasi Hak Konsumen & Layanan Publik Lokal</h3>
-          <p>Panduan singkat warga menyiapkan kronologi dan bukti dokumen sebelum mengajukan klarifikasi atau aduan.</p>
-        </article>
-        <article class="card">
-          <h3>Rubrik Opini & Aspirasi Kelurahan</h3>
-          <p>Ruang tulisan warga Cibinong mengenai infrastruktur lingkungan, UMKM, dan ketertiban umum.</p>
-        </article>
+  <header>
+    <div class="wrap">
+      <div class="nav-top">
+        <a class="brand" href="./">
+          <img src="logo-pac-cibinong.png" alt="Logo PAC GRIB JAYA Cibinong" />
+          <span>PAC GRIB JAYA CIBINONG</span>
+        </a>
       </div>
-    </section>
+      <nav class="nav-menu">
+        <a href="#profil">Profil</a>
+        <a href="#portal-berita">Portal Berita</a>
+        <a href="#daftar">Daftar &amp; Aduan</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
 
-    <section id="layanan">
-      <h2>Layanan Terpadu (Kirim ke WhatsApp Sekretariat)</h2>
-      <div class="tabs">
-        <button type="button" class="tab-btn active" id="tab-daftar" onclick="switchTab('daftar')">Pendaftaran Anggota</button>
-        <button type="button" class="tab-btn" id="tab-aduan" onclick="switchTab('aduan')">Pengaduan Masyarakat</button>
+  <section class="hero">
+    <div class="wrap">
+      <div class="banner-box">
+        <img src="banner-pac-cibinong.png" alt="Banner GRIB JAYA PAC Cibinong" />
       </div>
-
-      <div class="grid-2">
-        <div class="card" id="box-daftar">
-          <h3>Formulir Pendaftaran Anggota</h3>
-          <form onsubmit="kirimWA(event, 'daftar')">
-            <div>
-              <label for="nama-anggota">Nama Lengkap</label>
-              <input id="nama-anggota" required placeholder="Sesuai KTP" />
-            </div>
-            <div>
-              <label for="kelurahan-anggota">Kelurahan / Domisili (Cibinong)</label>
-              <input id="kelurahan-anggota" required placeholder="Contoh: Sukahati / Pakansari" />
-            </div>
-            <div>
-              <label for="wa-anggota">No. WhatsApp Aktif</label>
-              <input id="wa-anggota" required placeholder="08xxxxxxxxxx" />
-            </div>
-            <button class="btn btn-gold" type="submit">Kirim Pendaftaran via WA</button>
-          </form>
-        </div>
-
-        <div class="card hidden" id="box-aduan">
-          <h3>Formulir Pengaduan Masyarakat</h3>
-          <form onsubmit="kirimWA(event, 'aduan')">
-            <div>
-              <label for="nama-pelapor">Nama Pelapor</label>
-              <input id="nama-pelapor" required placeholder="Nama Anda (atau Inisial)" />
-            </div>
-            <div>
-              <label for="kategori-aduan">Kategori Laporan</label>
-              <select id="kategori-aduan">
-                <option value="Pelayanan Publik">Pelayanan Publik</option>
-                <option value="Sengketa / Perlindungan Konsumen">Sengketa / Perlindungan Konsumen</option>
-                <option value="Lingkungan & Sosial">Lingkungan & Sosial</option>
-                <option value="Lainnya">Lainnya</option>
-              </select>
-            </div>
-            <div>
-              <label for="uraian-aduan">Ringkasan Kejadian & Lokasi</label>
-              <textarea id="uraian-aduan" rows="4" required placeholder="Tuliskan lokasi, waktu, dan inti permasalahan..."></textarea>
-            </div>
-            <button class="btn btn-maroon" type="submit">Kirim Pengaduan via WA</button>
-          </form>
-        </div>
+      <div class="hero-card">
+        <div class="pill">SATU KOMANDO GRIB JAYA • KECAMATAN CIBINONG</div>
+        <h1>Informasi Organisasi, Keanggotaan, Pengaduan &amp; Suara Warga</h1>
+        <p>Portal terpadu Pimpinan Anak Cabang GRIB JAYA Cibinong untuk memperkuat solidaritas kader, membuka kanal aspirasi dan advokasi.</p>
       </div>
-    </section>
-    <section id="kontak">
-      <h2>Sekretariat PAC Cibinong</h2>
+    </div>
+  </section>
+
+  <section id="profil" class="block">
+    <div class="wrap">
+      <h2 class="sec-title">Profil PAC Cibinong</h2>
       <div class="card">
-        <p><strong>Wilayah:</strong> Kecamatan Cibinong, Kabupaten Bogor, Jawa Barat</p>
-        <p><strong>WhatsApp Sekretariat:</strong> <a href="https://wa.me/6285959144080" target="_blank" rel="noopener">+62 859-5914-4080</a></p>
+        <h3>Struktur &amp; Komitmen Pelayanan</h3>
+        <p>Mendampingi warga Kecamatan Cibinong dalam pembinaan keanggotaan, edukasi hak publik, serta koordinasi lintas ranting.</p>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <section id="portal-berita" class="block">
+    <div class="wrap">
+      <div class="blog-head">
+        <h2 class="sec-title" style="margin:0;">Blog &amp; Portal Masyarakat</h2>
+        <a href="https://pac-cibinong-gribjaya.github.io/portal-publikasi/">Buka Portal Publikasi →</a>
+      </div>
+      <div id="grib-blog-grid"></div>
+    </div>
+  </section>
+
+  <section id="daftar" class="block">
+    <div class="wrap">
+      <div class="layanan-head">
+        <h2>Layanan Terpadu (Kirim ke WhatsApp Sekretariat)</h2>
+      </div>
+
+      <div class="grib-action-stack">
+        <div class="grib-daftar-row">
+          <button type="button" id="btn-daftar-wa" class="grib-btn active" onclick="switchLayanan('daftar')">Daftar By WA</button>
+          <a class="grib-btn grib-btn-gold" href="https://forms.gle/Emk8copxj5MAZuUcA" target="_blank" rel="noopener">Daftar By Google Form</a>
+        </div>
+        <button type="button" id="btn-aduan-wa" class="grib-btn" onclick="switchLayanan('aduan')">Pengaduan Masyarakat</button>
+      </div>
+
+      <form id="form-daftar" class="form-card" onsubmit="kirimWA(event, 'daftar')">
+        <h3>Formulir Pendaftaran Anggota</h3>
+        <div class="field">
+          <label for="daftar-nama">Nama Lengkap</label>
+          <input id="daftar-nama" type="text" required placeholder="Sesuai KTP" />
+        </div>
+        <div class="field">
+          <label for="daftar-domisili">Kelurahan / Domisili (Cibinong)</label>
+          <input id="daftar-domisili" type="text" required placeholder="Contoh: Sukahati / Pakansari" />
+        </div>
+        <div class="field">
+          <label for="daftar-wa">No. WhatsApp Aktif</label>
+          <input id="daftar-wa" type="tel" required placeholder="08xxxxxxxxxxx" />
+        </div>
+        <button type="submit" class="submit-btn">Kirim Pendaftaran via WA</button>
+      </form>
+
+      <form id="form-aduan" class="form-card hidden" onsubmit="kirimWA(event, 'aduan')">
+        <h3>Formulir Pengaduan Masyarakat</h3>
+        <div class="field">
+          <label for="aduan-nama">Nama Pelapor</label>
+          <input id="aduan-nama" type="text" required placeholder="Nama lengkap" />
+        </div>
+        <div class="field">
+          <label for="aduan-lokasi">Kelurahan / Lokasi</label>
+          <input id="aduan-lokasi" type="text" required placeholder="Contoh: Cibinong / Nanggewer" />
+        </div>
+        <div class="field">
+          <label for="aduan-isi">Ringkasan Aduan</label>
+          <textarea id="aduan-isi" rows="4" required placeholder="Tuliskan kronologi singkat"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Kirim Pengaduan via WA</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="kontak" class="block">
+    <div class="wrap">
+      <h2 class="sec-title">Kontak Sekretariat</h2>
+      <div class="card">
+        <h3>WhatsApp Sekretariat</h3>
+        <p>+62 859-5914-4080 · PAC GRIB JAYA Kecamatan Cibinong</p>
+      </div>
+    </div>
+  </section>
+
   <footer>
-    PAC GRIB JAYA Cibinong • Portal Informasi & Layanan Masyarakat
+    SATU KOMANDO GRIB JAYA • PAC Kecamatan Cibinong
   </footer>
+
   <script>
-    const WA_ADMIN = "6285959144080";
-    function switchTab(mode) {
-      const isDaftar = mode === "daftar";
-      document.getElementById("box-daftar").classList.toggle("hidden", !isDaftar);
-      document.getElementById("box-aduan").classList.toggle("hidden", isDaftar);
-      document.getElementById("tab-daftar").classList.toggle("active", isDaftar);
-      document.getElementById("tab-aduan").classList.toggle("active", !isDaftar);
+    const WA_SEKRETARIAT = "6285959144080";
+    const PORTAL_URL = "https://pac-cibinong-gribjaya.github.io/portal-publikasi/";
+
+    function switchLayanan(tab) {
+      const isDaftar = tab === "daftar";
+      document.getElementById("form-daftar").classList.toggle("hidden", !isDaftar);
+      document.getElementById("form-aduan").classList.toggle("hidden", isDaftar);
+      document.getElementById("btn-daftar-wa").classList.toggle("active", isDaftar);
+      document.getElementById("btn-aduan-wa").classList.toggle("active", !isDaftar);
     }
-    
+
     function kirimWA(e, mode) {
-  e.preventDefault();
-  let teks = "";
-  if (mode === "daftar") {
-    const nama = document.getElementById("nama-anggota").value.trim();
-    const kel = document.getElementById("kelurahan-anggota").value.trim();
-    const wa = document.getElementById("wa-anggota").value.trim();
-    const linkDaftar = "https://bit.ly/reg-pac-cibinong-gribjaya";
-    teks =
-      `*PENDAFTARAN ANGGOTA PAC GRIB JAYA CIBINONG*\n` +
-      `Nama: ${nama}\n` +
-      `Kelurahan/Domisili: ${kel}\n` +
-      `No. WA: ${wa}\n` +
-      `Link Pendaftaran Anggota: ${linkDaftar}`;
-  } else {
-    const nama = document.getElementById("nama-pelapor").value.trim();
-    const kat = document.getElementById("kategori-aduan").value.trim();
-    const uraian = document.getElementById("uraian-aduan").value.trim();
-    teks =
-      `*PENGADUAN MASYARAKAT - PAC GRIB JAYA CIBINONG*\n` +
-      `Nama: ${nama}\n` +
-      `Kategori: ${kat}\n` +
-      `Uraian: ${uraian}`;
-  }
+      e.preventDefault();
+      let msg = "";
+      if (mode === "daftar") {
+        const nama = document.getElementById("daftar-nama").value.trim();
+        const domisili = document.getElementById("daftar-domisili").value.trim();
+        const wa = document.getElementById("daftar-wa").value.trim();
+        msg = `PENDAFTARAN ANGGOTA PAC GRIB JAYA CIBINONG%0ANama: ${encodeURIComponent(nama)}%0ADomisili: ${encodeURIComponent(domisili)}%0AWA: ${encodeURIComponent(wa)}`;
+      } else {
+        const nama = document.getElementById("aduan-nama").value.trim();
+        const lokasi = document.getElementById("aduan-lokasi").value.trim();
+        const isi = document.getElementById("aduan-isi").value.trim();
+        msg = `PENGADUAN MASYARAKAT PAC GRIB JAYA CIBINONG%0ANama: ${encodeURIComponent(nama)}%0ALokasi: ${encodeURIComponent(lokasi)}%0AIsi: ${encodeURIComponent(isi)}`;
+      }
+      window.open(`https://wa.me/${WA_SEKRETARIAT}?text=${msg}`, "_blank", "noopener");
+    }
 
-  window.open(`https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(teks)}`, "_blank", "noopener");
-}
+    (async function loadBlogPortalMasyarakat() {
+      const box = document.getElementById("grib-blog-grid");
+      if (!box) return;
 
+      const fallback = [
+        {
+          title: "Kesiapan Konsolidasi & Pelantikan PAC Cibinong",
+          desc: "Ringkasan persiapan struktur ranting dan koordinasi lintas elemen masyarakat menjelang agenda 5 Januari 2027.",
+          meta: "Arsip PAC",
+          url: PORTAL_URL
+        },
+        {
+          title: "Edukasi Hak Konsumen & Layanan Publik Lokal",
+          desc: "Panduan singkat warga menyiapkan kronologi dan bukti dokumen sebelum mengajukan klarifikasi atau aduan.",
+          meta: "Advokasi",
+          url: PORTAL_URL
+        },
+        {
+          title: "Rubrik Opini & Aspirasi Kelurahan",
+          desc: "Ruang dokumentasi suara warga dan tanggapan awal sekretariat di wilayah Kecamatan Cibinong.",
+          meta: "Suara Warga",
+          url: PORTAL_URL
+        }
+      ];
+
+      const esc = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+
+      let items = [];
+      try {
+        const res = await fetch("https://api.github.com/repos/PAC-CIBINONG-GRIBJAYA/portal-publikasi/issues?state=open&per_page=6");
+        if (res.ok) {
+          const issues = (await res.json()).filter((i) => !i.pull_request);
+          items = issues.map((i) => ({
+            title: i.title,
+            desc: (i.body || "").replace(/!\[[^\]]*\]\([^)]+\)/g, "").replace(/\s+/g, " ").trim().slice(0, 140) || "Buka selengkapnya di Portal Publikasi.",
+            meta: (i.labels && i.labels[0] && i.labels[0].name) || "Publikasi",
+            url: PORTAL_URL
+          }));
+        }
+      } catch (_) {}
+
+      for (const fb of fallback) {
+        if (items.length >= 3) break;
+        items.push(fb);
+      }
+
+      box.innerHTML = items.slice(0, 6).map((p) => `
+        <article class="card">
+          <div class="blog-meta">${esc(p.meta)}</div>
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.desc)}</p>
+          <a class="blog-link" href="${esc(p.url)}">Baca di Portal Publikasi →</a>
+        </article>
+      `).join("");
+    })();
   </script>
 </body>
 </html>
