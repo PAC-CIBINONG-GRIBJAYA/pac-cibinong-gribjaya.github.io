@@ -24,6 +24,8 @@
       line-height: 1.6;
     }
     a { color: var(--gold); text-decoration: none; }
+    
+    /* TOP BAR PUBLIKASI */
     .top-bar {
       background: #080709;
       border-bottom: 1px solid var(--border);
@@ -42,6 +44,7 @@
       font-weight: 700;
     }
     .top-bar a:hover { background: var(--gold); color: #14110b; }
+
     header {
       position: sticky; top: 0; z-index: 20;
       background: rgba(11, 11, 13, 0.92);
@@ -57,6 +60,7 @@
     nav a { color: var(--text); }
     nav a:hover { color: var(--gold); }
     .container { max-width: 1040px; margin: 0 auto; padding: 28px 18px; }
+    
     .hero {
       background: linear-gradient(145deg, rgba(122,20,33,0.85), rgba(11,11,13,0.96));
       border: 1px solid var(--border);
@@ -72,16 +76,17 @@
     h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.2; margin-bottom: 12px; }
     .hero p { color: var(--muted); max-width: 68ch; margin-bottom: 20px; }
     .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    
     .btn {
       padding: 11px 18px; border-radius: 10px; font-weight: 600; border: none; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem;
     }
     .btn-gold { background: var(--gold); color: #14110b; }
     .btn-maroon { background: var(--maroon-bright); color: #fff; border: 1px solid var(--border); }
-    .btn-outline-gold { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
-    .form-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+
     section { margin-bottom: 34px; }
     h2 { font-size: 1.35rem; margin-bottom: 14px; color: var(--gold); border-left: 4px solid var(--maroon-bright); padding-left: 10px; }
+    
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
     .card {
@@ -90,12 +95,52 @@
     .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
     .card p, .card li { color: var(--muted); font-size: 0.92rem; }
     .card ul { padding-left: 18px; margin-top: 6px; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-    .tab-btn {
-      padding: 9px 16px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); cursor: pointer; font-weight: 600;
+
+    /* LAYANAN TABS (2 KOLOM DAFTAR + PENGADUAN DI BAWAHNYA) */
+    .layanan-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
     }
-    .tab-btn.active { background: var(--maroon-bright); color: #fff; }
+    .daftar-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--maroon-bright);
+      border-color: var(--maroon-bright);
+      color: #ffffff;
+    }
+    .tab-btn-link {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .tab-btn-link:hover {
+      background: rgba(229, 184, 75, 0.1);
+      border-color: var(--gold);
+    }
+    .tab-full {
+      width: 100%;
+    }
+
     form { display: grid; gap: 12px; }
     label { font-size: 0.88rem; color: var(--gold); font-weight: 600; }
     input, select, textarea {
@@ -104,6 +149,7 @@
       font-family: inherit;
     }
     .hidden { display: none; }
+    
     footer {
       border-top: 1px solid var(--border); padding: 24px 18px; text-align: center;
       color: var(--muted); font-size: 0.88rem; background: var(--surface);
@@ -145,6 +191,7 @@
         </a>
       </div>
     </section>
+
     <section id="profil">
       <h2>Profil & Marwah Organisasi</h2>
       <div class="grid-3">
@@ -183,12 +230,18 @@
 
     <section id="layanan">
       <h2>Layanan Terpadu (Kirim ke WhatsApp Sekretariat)</h2>
-      <div class="tabs">
-        <button type="button" class="tab-btn active" id="tab-daftar" onclick="switchTab('daftar')">Pendaftaran Anggota</button>
-        <button type="button" class="tab-btn" id="tab-aduan" onclick="switchTab('aduan')">Pengaduan Masyarakat</button>
+      
+      <!-- TOMBOL LAYANAN SESUAI TATA LETAK GAMBAR -->
+      <div class="layanan-tabs">
+        <div class="daftar-row">
+          <button type="button" class="tab-btn active" id="tab-daftar" onclick="switchTab('daftar')">Pendaftaran by WA</button>
+          <a class="tab-btn tab-btn-link" href="https://forms.gle/Emk8copxj5MAZuUcA" target="_blank" rel="noopener">Pendaftaran by Google Form</a>
+        </div>
+        <button type="button" class="tab-btn tab-full" id="tab-aduan" onclick="switchTab('aduan')">Pengaduan Masyarakat</button>
       </div>
 
       <div class="grid-2">
+        <!-- FORMULIR PENDAFTARAN (HANYA TOMBOL KUNING WA DI BAWAH) -->
         <div class="card" id="box-daftar">
           <h3>Formulir Pendaftaran Anggota</h3>
           <form onsubmit="kirimWA(event, 'daftar')">
@@ -204,13 +257,11 @@
               <label for="wa-anggota">No. WhatsApp Aktif</label>
               <input id="wa-anggota" required placeholder="08xxxxxxxxxx" />
             </div>
-            <div class="form-actions">
-              <button class="btn btn-gold" type="submit">Kirim Pendaftaran via WA</button>
-              <a class="btn btn-outline-gold" href="https://forms.gle/Emk8copxj5MAZuUcA" target="_blank" rel="noopener">Daftar by Google Form</a>
-            </div>
+            <button class="btn btn-gold" type="submit">Kirim Pendaftaran via WA</button>
           </form>
         </div>
 
+        <!-- FORMULIR PENGADUAN -->
         <div class="card hidden" id="box-aduan">
           <h3>Formulir Pengaduan Masyarakat</h3>
           <form onsubmit="kirimWA(event, 'aduan')">
@@ -236,6 +287,7 @@
         </div>
       </div>
     </section>
+
     <section id="kontak">
       <h2>Sekretariat PAC Cibinong</h2>
       <div class="card">
@@ -244,11 +296,14 @@
       </div>
     </section>
   </main>
+  
   <footer>
     PAC GRIB JAYA Cibinong • Portal Informasi & Layanan Masyarakat
   </footer>
+
   <script>
     const WA_ADMIN = "6285959144080";
+    
     function switchTab(mode) {
       const isDaftar = mode === "daftar";
       document.getElementById("box-daftar").classList.toggle("hidden", !isDaftar);
