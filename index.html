@@ -17,6 +17,7 @@
       --border: rgba(229, 184, 75, 0.25);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
@@ -76,6 +77,123 @@
     .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
     .card p, .card li { color: var(--muted); font-size: 0.92rem; }
 
+    /* MEDIA SOSIAL BAR & 9:16 SHORTS */
+    .social-channels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .social-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .social-link-btn:hover {
+      border-color: var(--gold);
+      background: #26181c;
+    }
+    .social-link-btn .handle {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .social-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--maroon-bright);
+      color: #fff;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .social-pill.tiktok {
+      background: #14110b;
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+    .shorts-scroll {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(220px, 250px);
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scroll-snap-type: x mandatory;
+    }
+    .shorts-scroll::-webkit-scrollbar { height: 6px; }
+    .shorts-scroll::-webkit-scrollbar-thumb { background: var(--maroon-bright); border-radius: 999px; }
+    .short-card {
+      scroll-snap-align: start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .short-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #080709;
+      cursor: pointer;
+    }
+    .short-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .short-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .play-badge {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(11, 11, 13, 0.32);
+    }
+    .play-badge span {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--maroon-bright);
+      border: 2px solid var(--gold);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      padding-left: 3px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+    }
+    .short-info { padding: 12px 14px; }
+    .short-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .short-info h3 { font-size: 0.94rem; line-height: 1.35; margin: 0; color: var(--text); }
+
     /* LAYANAN TABS & BUTTONS */
     .tabs-group {
       display: flex;
@@ -122,6 +240,7 @@
     <nav>
       <a href="#profil">Profil</a>
       <a href="https://pac-cibinong-gribjaya.github.io/portal-publikasi/">Portal Berita</a>
+      <a href="#media-sosial">Media Sosial</a>
       <a href="#layanan">Daftar & Aduan</a>
       <a href="#kontak">Kontak</a>
     </nav>
@@ -178,6 +297,66 @@
         <article class="card">
           <h3>Rubrik Opini & Aspirasi Kelurahan</h3>
           <p>Ruang tulisan warga Cibinong mengenai infrastruktur lingkungan, UMKM, dan ketertiban umum.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="media-sosial">
+      <h2>Media Sosial & Galeri Video (9:16)</h2>
+
+      <div class="social-channels">
+        <a class="social-link-btn" href="https://youtube.com/@pac.cibinong.gribjaya?si=qqeRMP1Zz7hZLGH0" target="_blank" rel="noopener">
+          <div>
+            YouTube Resmi
+            <span class="handle">@pac.cibinong.gribjaya</span>
+          </div>
+          <span class="social-pill">Subscribe →</span>
+        </a>
+
+        <a class="social-link-btn" href="https://www.tiktok.com/@pacgribjayacibinong" target="_blank" rel="noopener">
+          <div>
+            TikTok Resmi
+            <span class="handle">@pacgribjayacibinong</span>
+          </div>
+          <span class="social-pill tiktok">Ikuti →</span>
+        </a>
+      </div>
+
+      <div class="shorts-scroll" id="shorts-list">
+        <!-- VIDEO 1 -->
+        <article class="short-card">
+          <div class="short-frame" onclick="playShort(this, '2ucYtqv1elA')">
+            <img src="https://i.ytimg.com/vi/2ucYtqv1elA/hqdefault.jpg" alt="Video PAC GRIB JAYA Cibinong" loading="lazy" />
+            <div class="play-badge"><span>▶</span></div>
+          </div>
+          <div class="short-info">
+            <span class="short-tag">YOUTUBE SHORTS</span>
+            <h3>Satu Komando PAC GRIB JAYA Cibinong</h3>
+          </div>
+        </article>
+
+        <!-- VIDEO 2 (GANTI ID VIDEO DI '2ucYtqv1elA' BILA SUDAH ADA VIDEO BARU) -->
+        <article class="short-card">
+          <div class="short-frame" onclick="playShort(this, '2ucYtqv1elA')">
+            <img src="https://i.ytimg.com/vi/2ucYtqv1elA/hqdefault.jpg" alt="Dokumentasi Lapangan PAC Cibinong" loading="lazy" />
+            <div class="play-badge"><span>▶</span></div>
+          </div>
+          <div class="short-info">
+            <span class="short-tag">KEGIATAN PAC</span>
+            <h3>Konsolidasi Kader & Ranting Cibinong</h3>
+          </div>
+        </article>
+
+        <!-- VIDEO 3 (GANTI ID VIDEO DI '2ucYtqv1elA' BILA SUDAH ADA VIDEO BARU) -->
+        <article class="short-card">
+          <div class="short-frame" onclick="playShort(this, '2ucYtqv1elA')">
+            <img src="https://i.ytimg.com/vi/2ucYtqv1elA/hqdefault.jpg" alt="Advokasi Masyarakat PAC Cibinong" loading="lazy" />
+            <div class="play-badge"><span>▶</span></div>
+          </div>
+          <div class="short-info">
+            <span class="short-tag">SUARA WARGA</span>
+            <h3>Pendampingan & Aspirasi Masyarakat</h3>
+          </div>
         </article>
       </div>
     </section>
@@ -252,6 +431,11 @@
 
   <script>
     const WA_ADMIN = "6285959144080";
+
+    function playShort(el, videoId) {
+      el.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0" title="Video PAC GRIB JAYA Cibinong" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      el.onclick = null;
+    }
 
     function switchTab(mode) {
       const isDaftar = mode === "daftar";
