@@ -77,6 +77,67 @@
     .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
     .card p, .card li { color: var(--muted); font-size: 0.92rem; }
 
+    /* DAFTAR ANGGOTA TERGABUNG */
+    .member-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .member-header h2 { margin-bottom: 0; }
+    .member-count {
+      background: rgba(229, 184, 75, 0.14);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .member-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 14px;
+    }
+    .member-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--maroon-bright);
+      border: 1px solid var(--gold);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .member-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .member-note {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     /* MEDIA SOSIAL BAR & 2 VIDEO 9:16 (YOUTUBE + TIKTOK) */
     .social-channels {
       display: grid;
@@ -243,6 +304,7 @@
     <nav>
       <a href="#profil">Profil</a>
       <a href="https://pac-cibinong-gribjaya.github.io/portal-publikasi/">Portal Berita</a>
+      <a href="#anggota">Anggota</a>
       <a href="#media-sosial">Media Sosial</a>
       <a href="#layanan">Daftar & Aduan</a>
       <a href="#kontak">Kontak</a>
@@ -302,6 +364,16 @@
           <p>Ruang tulisan warga Cibinong mengenai infrastruktur lingkungan, UMKM, dan ketertiban umum.</p>
         </article>
       </div>
+    </section>
+
+    <!-- KOLOM INFORMASI DAFTAR ANGGOTA TERGABUNG (DARI KOLOM NAMA SPREADSHEET) -->
+    <section id="anggota">
+      <div class="member-header">
+        <h2>Daftar Anggota Tergabung</h2>
+        <span class="member-count" id="member-count">Memuat data...</span>
+      </div>
+      <div class="member-grid" id="member-list"></div>
+      <p class="member-note">Data nama disinkronkan langsung dari formulir registrasi resmi PAC GRIB JAYA Cibinong.</p>
     </section>
 
     <section id="media-sosial">
@@ -418,6 +490,7 @@
 
   <script>
     const WA_ADMIN = "6285959144080";
+    const SHEET_ID = "1XAcN-lV9hk7wF8UPtPGoYMdV8GhJygn9ZlYM8MNKe3Q";
 
     function playShort(el, videoId) {
       el.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0" title="Video PAC GRIB JAYA Cibinong" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
@@ -460,30 +533,6 @@
       window.open(`https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(teks)}`, "_blank", "noopener");
     }
 
-    // Mengambil feed 3 post dari Portal Publikasi
-    (async function fetchPortalPosts() {
-      const blogList = document.getElementById("blog-list");
-      if (!blogList) return;
-
-      try {
-        const res = await fetch("https://api.github.com/repos/PAC-CIBINONG-GRIBJAYA/portal-publikasi/issues?state=open&per_page=6");
-        if (res.ok) {
-          const issues = (await res.json()).filter(i => !i.pull_request);
-          if (issues.length >= 3) {
-            blogList.innerHTML = issues.slice(0, 3).map(i => {
-              const cleanBody = (i.body || "").replace(/!\[[^\]]*\]\([^)]+\)/g, "").replace(/\s+/g, " ").trim();
-              return `
-                <article class="card">
-                  <h3>${i.title}</h3>
-                  <p>${cleanBody ? cleanBody.slice(0, 140) + "..." : "Buka selengkapnya di Portal Publikasi."}</p>
-                  <a href="https://pac-cibinong-gribjaya.github.io/portal-publikasi/" style="display:inline-block; margin-top:10px; font-size:0.85rem; font-weight:700;">Baca di Portal Publikasi →</a>
-                </article>
-              `;
-            }).join("");
-          }
-        }
-      } catch (_) {}
-    })();
-  </script>
-</body>
-</html>
+    // Mengambil daftar nama anggota unik dari Kolom C (Nama Lengkap Sesuai KTP) Google Sheets
+    (async function loadAnggotaFromSheet() {
+      const
