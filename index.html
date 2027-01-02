@@ -77,7 +77,7 @@
     .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
     .card p, .card li { color: var(--muted); font-size: 0.92rem; }
 
-    /* MEDIA SOSIAL BAR & 9:16 SHORTS */
+    /* MEDIA SOSIAL BAR & 2 VIDEO 9:16 (YOUTUBE + TIKTOK) */
     .social-channels {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -122,25 +122,17 @@
       color: var(--gold);
       border-color: var(--gold);
     }
-    .shorts-scroll {
+    .shorts-two {
       display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(220px, 250px);
+      grid-template-columns: repeat(2, minmax(0, 280px));
+      justify-content: center;
       gap: 14px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      scroll-snap-type: x mandatory;
     }
-    .shorts-scroll::-webkit-scrollbar { height: 6px; }
-    .shorts-scroll::-webkit-scrollbar-thumb { background: var(--maroon-bright); border-radius: 999px; }
     .short-card {
-      scroll-snap-align: start;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
     }
     .short-frame {
       position: relative;
@@ -184,15 +176,26 @@
       padding-left: 3px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
     }
-    .short-info { padding: 12px 14px; }
-    .short-tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 4px;
-      display: block;
+    .tiktok-poster {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      text-align: center;
+      background: radial-gradient(circle at top, rgba(163, 28, 46, 0.45), #080709 75%);
     }
-    .short-info h3 { font-size: 0.94rem; line-height: 1.35; margin: 0; color: var(--text); }
+    .tiktok-poster strong {
+      color: var(--gold);
+      font-size: 0.92rem;
+    }
+    .tiktok-poster small {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
 
     /* LAYANAN TABS & BUTTONS */
     .tabs-group {
@@ -322,41 +325,25 @@
         </a>
       </div>
 
-      <div class="shorts-scroll" id="shorts-list">
-        <!-- VIDEO 1 -->
+      <!-- HANYA 2 VIDEO: 1 YOUTUBE + 1 TIKTOK -->
+      <div class="shorts-two">
+        <!-- 1. VIDEO YOUTUBE -->
         <article class="short-card">
           <div class="short-frame" onclick="playShort(this, '2ucYtqv1elA')">
-            <img src="https://i.ytimg.com/vi/2ucYtqv1elA/hqdefault.jpg" alt="Video PAC GRIB JAYA Cibinong" loading="lazy" />
+            <img src="https://i.ytimg.com/vi/2ucYtqv1elA/hqdefault.jpg" alt="Video YouTube PAC GRIB JAYA Cibinong" loading="lazy" />
             <div class="play-badge"><span>▶</span></div>
-          </div>
-          <div class="short-info">
-            <span class="short-tag">YOUTUBE SHORTS</span>
-            <h3>Satu Komando PAC GRIB JAYA Cibinong</h3>
           </div>
         </article>
 
-        <!-- VIDEO 2 (GANTI ID VIDEO DI '2ucYtqv1elA' BILA SUDAH ADA VIDEO BARU) -->
+        <!-- 2. VIDEO TIKTOK -->
         <article class="short-card">
-          <div class="short-frame" onclick="playShort(this, '2ucYtqv1elA')">
-            <img src="https://i.ytimg.com/vi/2ucYtqv1elA/hqdefault.jpg" alt="Dokumentasi Lapangan PAC Cibinong" loading="lazy" />
-            <div class="play-badge"><span>▶</span></div>
-          </div>
-          <div class="short-info">
-            <span class="short-tag">KEGIATAN PAC</span>
-            <h3>Konsolidasi Kader & Ranting Cibinong</h3>
-          </div>
-        </article>
-
-        <!-- VIDEO 3 (GANTI ID VIDEO DI '2ucYtqv1elA' BILA SUDAH ADA VIDEO BARU) -->
-        <article class="short-card">
-          <div class="short-frame" onclick="playShort(this, '2ucYtqv1elA')">
-            <img src="https://i.ytimg.com/vi/2ucYtqv1elA/hqdefault.jpg" alt="Advokasi Masyarakat PAC Cibinong" loading="lazy" />
-            <div class="play-badge"><span>▶</span></div>
-          </div>
-          <div class="short-info">
-            <span class="short-tag">SUARA WARGA</span>
-            <h3>Pendampingan & Aspirasi Masyarakat</h3>
-          </div>
+          <a class="short-frame" style="display:block;" href="https://www.tiktok.com/@pacgribjayacibinong" target="_blank" rel="noopener" aria-label="Buka Video TikTok PAC GRIB JAYA Cibinong">
+            <div class="tiktok-poster">
+              <div class="play-badge" style="position:static;background:none;"><span>▶</span></div>
+              <strong>Video TikTok</strong>
+              <small>@pacgribjayacibinong</small>
+            </div>
+          </a>
         </article>
       </div>
     </section>
