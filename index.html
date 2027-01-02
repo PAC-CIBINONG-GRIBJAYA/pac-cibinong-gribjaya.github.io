@@ -535,4 +535,82 @@
 
     // Mengambil daftar nama anggota unik dari Kolom C (Nama Lengkap Sesuai KTP) Google Sheets
     (async function loadAnggotaFromSheet() {
-      const
+      const listEl = document.getElementById("member-list");
+      const countEl = document.getElementById("member-count");
+      if (!listEl || !countEl) return;
+
+      const fallbackNames = ["Nurdin Apriansyah", "Rizky Dermawan"];
+
+      const esc = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+
+      const toTitleCase = (str) =>
+        str.trim().replace(/\s+/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+
+      function renderMembers(rawNames) {
+        const seen = new Set();
+        const unique = [];
+        for (const n of rawNames) {
+          const clean = String(n || "").trim().replace(/\s+/g, " ");
+          if (!clean) continue;
+          const key = clean.toLowerCase();
+          if (seen.has(key)) continue;
+          seen.add(key);
+          unique.push(toTitleCase(clean));
+        }
+
+        const finalNames = unique.length ? unique : fallbackNames;
+        countEl.textContent = `${finalNames.length} Anggota Terdaftar`;
+        listEl.innerHTML = finalNames.map((nama, idx) => `
+          <div class="member-item">
+            <span class="member-num">${idx + 1}</span>
+            <span class="member-name">${esc(nama)}</span>
+          </div>
+        `).join("");
+      }
+
+      try {
+        const gvizUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&tq=${encodeURIComponent("select C where C is not null")}`;
+        const res = await fetch(gvizUrl);
+        if (!res.ok) throw new Error("Sheet belum publik");
+        const text = await res.text();
+        const jsonStr = text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1);
+        const data = JSON.parse(jsonStr);
+        const rows = (data.table && data.table.rows) || [];
+        const names = rows
+          .map((r) => (r.c && r.c[0] && r.c[0].v ? String(r.c[0].v) : ""))
+          .filter((v) => v && v.toLowerCase() !== "nama lengkap sesuai ktp");
+
+        renderMembers(names);
+      } catch (_) {
+        renderMembers(fallbackNames);
+      }
+    })();
+
+    (async function fetchPortalPosts() {
+      const blogList = document.getElementById("blog-list");
+      if (!blogList) return;
+
+      try {
+        const res = await fetch("https://api.github.com/repos/PAC-CIBINONG-GRIBJAYA/portal-publikasi/issues?state=open&per_page=6");
+        if (res.ok) {
+          const issues = (await res.json()).filter(i => !i.pull_request);
+          if (issues.length >= 3) {
+            blogList.innerHTML = issues.slice(0, 3).map(i => {
+              const cleanBody = (i.body || "").replace(/!\[[^\]]*\]\([^)]+\)/g, "").replace(/\s+/g, " ").trim();
+              return `
+                <article class="card">
+                  <h3>${i.title}</h3>
+                  <p>${cleanBody ? cleanBody.slice(0, 140) + "..." : "Buka selengkapnya di Portal Publikasi."}</p>
+                  <a href="https://pac-cibinong-gribjaya.github.io/portal-publikasi/" style="display:inline-block; margin-top:10px; font-size:0.85rem; font-weight:700;">Baca di Portal Publikasi →</a>
+                </article>
+              `;
+            }).join("");
+          }
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
