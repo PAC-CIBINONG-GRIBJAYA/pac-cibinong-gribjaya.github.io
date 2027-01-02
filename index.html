@@ -25,7 +25,7 @@
     }
     a { color: var(--gold); text-decoration: none; }
     
-    /* TOP BAR PUBLIKASI */
+    /* TOP BAR */
     .top-bar {
       background: #080709;
       border-bottom: 1px solid var(--border);
@@ -45,6 +45,7 @@
     }
     .top-bar a:hover { background: var(--gold); color: #14110b; }
 
+    /* HEADER */
     header {
       position: sticky; top: 0; z-index: 20;
       background: rgba(11, 11, 13, 0.92);
@@ -60,7 +61,8 @@
     nav a { color: var(--text); }
     nav a:hover { color: var(--gold); }
     .container { max-width: 1040px; margin: 0 auto; padding: 28px 18px; }
-    
+
+    /* HERO */
     .hero {
       background: linear-gradient(145deg, rgba(122,20,33,0.85), rgba(11,11,13,0.96));
       border: 1px solid var(--border);
@@ -76,17 +78,16 @@
     h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.2; margin-bottom: 12px; }
     .hero p { color: var(--muted); max-width: 68ch; margin-bottom: 20px; }
     .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    
     .btn {
       padding: 11px 18px; border-radius: 10px; font-weight: 600; border: none; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem;
     }
     .btn-gold { background: var(--gold); color: #14110b; }
     .btn-maroon { background: var(--maroon-bright); color: #fff; border: 1px solid var(--border); }
-
+    
+    /* SECTIONS */
     section { margin-bottom: 34px; }
     h2 { font-size: 1.35rem; margin-bottom: 14px; color: var(--gold); border-left: 4px solid var(--maroon-bright); padding-left: 10px; }
-    
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
     .card {
@@ -94,53 +95,30 @@
     }
     .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
     .card p, .card li { color: var(--muted); font-size: 0.92rem; }
-    .card ul { padding-left: 18px; margin-top: 6px; }
 
-    /* LAYANAN TABS (2 KOLOM DAFTAR + PENGADUAN DI BAWAHNYA) */
-    .layanan-tabs {
+    /* LAYANAN TABS & BUTTONS */
+    .tabs-group {
       display: flex;
       flex-direction: column;
       gap: 10px;
       margin-bottom: 16px;
     }
-    .daftar-row {
+    .tabs-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
     .tab-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      padding: 11px 16px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); cursor: pointer; font-weight: 600;
+      text-align: center; font-size: 0.9rem; display: inline-flex; align-items: center; justify-content: center;
     }
-    .tab-btn.active {
-      background: var(--maroon-bright);
-      border-color: var(--maroon-bright);
-      color: #ffffff;
-    }
-    .tab-btn-link {
-      background: var(--surface);
-      border-color: var(--border);
-      color: var(--text);
-    }
-    .tab-btn-link:hover {
-      background: rgba(229, 184, 75, 0.1);
-      border-color: var(--gold);
-    }
-    .tab-full {
-      width: 100%;
-    }
+    .tab-btn.active { background: var(--maroon-bright); color: #fff; border-color: var(--maroon-bright); }
+    .tab-btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    .tab-btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .tab-full { width: 100%; }
 
+    /* FORM STYLE */
     form { display: grid; gap: 12px; }
     label { font-size: 0.88rem; color: var(--gold); font-weight: 600; }
     input, select, textarea {
@@ -149,7 +127,6 @@
       font-family: inherit;
     }
     .hidden { display: none; }
-    
     footer {
       border-top: 1px solid var(--border); padding: 24px 18px; text-align: center;
       color: var(--muted); font-size: 0.88rem; background: var(--surface);
@@ -167,7 +144,7 @@
     </div>
     <nav>
       <a href="#profil">Profil</a>
-      <a href="#portal">Portal Berita</a>
+      <a href="#portal">Portal Publikasi</a>
       <a href="#layanan">Daftar & Aduan</a>
       <a href="#kontak">Kontak</a>
     </nav>
@@ -230,18 +207,15 @@
 
     <section id="layanan">
       <h2>Layanan Terpadu (Kirim ke WhatsApp Sekretariat)</h2>
-      
-      <!-- TOMBOL LAYANAN SESUAI TATA LETAK GAMBAR -->
-      <div class="layanan-tabs">
-        <div class="daftar-row">
+      <div class="tabs-group">
+        <div class="tabs-row">
           <button type="button" class="tab-btn active" id="tab-daftar" onclick="switchTab('daftar')">Pendaftaran by WA</button>
-          <a class="tab-btn tab-btn-link" href="https://forms.gle/Emk8copxj5MAZuUcA" target="_blank" rel="noopener">Pendaftaran by Google Form</a>
+          <a class="tab-btn tab-btn-outline" href="https://forms.gle/Emk8copxj5MAZuUcA" target="_blank" rel="noopener">Pendaftaran by Google Form</a>
         </div>
-        <button type="button" class="tab-btn tab-full" id="tab-aduan" onclick="switchTab('aduan')">Pengaduan Masyarakat</button>
+        <button type="button" class="tab-btn tab-btn-outline tab-full" id="tab-aduan" onclick="switchTab('aduan')">Pengaduan Masyarakat</button>
       </div>
 
       <div class="grid-2">
-        <!-- FORMULIR PENDAFTARAN (HANYA TOMBOL KUNING WA DI BAWAH) -->
         <div class="card" id="box-daftar">
           <h3>Formulir Pendaftaran Anggota</h3>
           <form onsubmit="kirimWA(event, 'daftar')">
@@ -261,7 +235,6 @@
           </form>
         </div>
 
-        <!-- FORMULIR PENGADUAN -->
         <div class="card hidden" id="box-aduan">
           <h3>Formulir Pengaduan Masyarakat</h3>
           <form onsubmit="kirimWA(event, 'aduan')">
@@ -296,7 +269,6 @@
       </div>
     </section>
   </main>
-  
   <footer>
     PAC GRIB JAYA Cibinong • Portal Informasi & Layanan Masyarakat
   </footer>
@@ -339,6 +311,37 @@
 
       window.open(`https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(teks)}`, "_blank", "noopener");
     }
+
+    // Mengambil feed 3 post dari Portal Publikasi
+    (async function fetchPortalPosts() {
+      const blogList = document.getElementById("blog-list");
+      if (!blogList) return;
+
+      const fallback = [
+        { title: "Kesiapan Konsolidasi & Pelantikan PAC Cibinong", desc: "Ringkasan persiapan struktur ranting dan koordinasi lintas elemen masyarakat menjelang agenda 5 Januari 2027." },
+        { title: "Edukasi Hak Konsumen & Layanan Publik Lokal", desc: "Panduan singkat warga menyiapkan kronologi dan bukti dokumen sebelum mengajukan klarifikasi atau aduan." },
+        { title: "Rubrik Opini & Aspirasi Kelurahan", desc: "Ruang tulisan warga Cibinong mengenai infrastruktur lingkungan, UMKM, dan ketertiban umum." }
+      ];
+
+      try {
+        const res = await fetch("https://api.github.com/repos/PAC-CIBINONG-GRIBJAYA/portal-publikasi/issues?state=open&per_page=6");
+        if (res.ok) {
+          const issues = (await res.json()).filter(i => !i.pull_request);
+          if (issues.length >= 3) {
+            blogList.innerHTML = issues.slice(0, 3).map(i => {
+              const cleanBody = (i.body || "").replace(/!\[[^\]]*\]\([^)]+\)/g, "").replace(/\s+/g, " ").trim();
+              return `
+                <article class="card">
+                  <h3>${i.title}</h3>
+                  <p>${cleanBody ? cleanBody.slice(0, 140) + "..." : "Buka selengkapnya di Portal Publikasi."}</p>
+                  <a href="https://pac-cibinong-gribjaya.github.io/portal-publikasi/" style="display:inline-block; margin-top:10px; font-size:0.85rem; font-weight:700;">Baca di Portal Publikasi →</a>
+                </article>
+              `;
+            }).join("");
+          }
+        }
+      } catch (_) {}
+    })();
   </script>
 </body>
 </html>
